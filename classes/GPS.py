@@ -27,6 +27,7 @@ class GPS :
         #Regarder si les 3 premières lettres sont POS, sinon on recommence
         while data[:3] != "POS":
             data = self.ser.readline().decode('utf-8').strip()  # data
+
         dataSplit = data.split(',')
         x = float(dataSplit[1])
         y = float(dataSplit[2])
@@ -41,4 +42,3 @@ while True:
     (x,y) = GPS.getPos()
     print( (x,y)
     )
-
