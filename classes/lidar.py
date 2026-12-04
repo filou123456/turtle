@@ -40,16 +40,3 @@ class Lidar:
         return []
 
 
-lidar = Lidar(PORT, BAUD, LIDAR_TYPE, SAMPLE_RATE, SCAN_FREQ, SINGLE_CHANNEL)
-lidar.turnOn()
-projecteur = Projecteur()
-
-lidar.demarrer_scan()
-
-try:
-    while True:
-        points = lidar.lire_donnees()
-        projecteur.projeter(points)
-
-finally:
-    lidar.arreter_scan()

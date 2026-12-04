@@ -25,7 +25,6 @@ class GPS :
     def getPos(self):
         data = self.ser.readline().decode('utf-8').strip()  # data
         #Regarder si les 3 premières lettres sont POS, sinon on recommence
-
         while data[:3] != "POS":
             data = self.ser.readline().decode('utf-8').strip()  # data
 
@@ -38,9 +37,8 @@ class GPS :
     def closeGPS(self):
         self.ser.close()
 
-
 GPS = GPS()
-
 while True:
     (x,y) = GPS.getPos()
-    print((x,y))
+    print( (x,y)
+    )
