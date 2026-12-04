@@ -1,10 +1,5 @@
 import ydlidar
-PORT = "/dev/ttyUSB0"
-BAUD = 128000
-SAMPLE_RATE = 8
-SCAN_FREQ = 7.0
-SINGLE_CHANNEL = False
-LIDAR_TYPE = ydlidar.TYPE_TRIANGLE
+
 from projecteur import *
 
 

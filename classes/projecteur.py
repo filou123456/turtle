@@ -28,5 +28,6 @@ class Projecteur:
                 
         cv2.imshow("Scan robot lidar", image)
         cv2.waitKey(1)
+    def return
         
         

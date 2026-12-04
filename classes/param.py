@@ -52,6 +52,14 @@ HAUTEUR = 240
 G = 9.80665
 INTERVALLE_IMU = 0.05 # 50ms 
 
+#Paramètre Lidar
+PORT = "/dev/ttyUSB0"
+BAUD = 128000
+SAMPLE_RATE = 8
+SCAN_FREQ = 7.0
+SINGLE_CHANNEL = False
+
+
 #Paramètre IA
 IMAGE_DIR = "C:/Users/maxim/Documents/GitHub/turtle/classes/image_rgb" 
 TAILLE_LOT = 32  
@@ -59,6 +67,9 @@ TAILLE_IMG = 128
 NB_CLASSES = 2
 CHEMIN =  "/home/pi/classes/model/kf2_modele.pt"
 CHECKTIME = 0.2
+
+#Paramètres GPS
+POS_PARCOURS = [(4,5),(3.2,8),(5.6,4),(2,11)]
 
 #Tranfer
 #source ~/pyenv/bin/activate

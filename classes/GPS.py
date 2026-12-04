@@ -17,36 +17,24 @@ class GPS :
         self.ser.timeout = 1
         self.ser.open()
 
-        #DÃ©marrer la communication avec la borne
+        #Demarrer la communication avec la borne
         self.ser.write(b'\r\r')
         time.sleep(1)
         self.ser.write(b'lep\n')
 
     def getPos(self):
-        #avoir la position devrait etre dans une loop pour constament avoir le data
-
-        data = self.ser.readline().decode('utf-8').strip()  # data meow
-        #Regarder si les 3 premières lettres sont POS sinon on return 0,0,0,0 (qui devrait être ignorer)
-        if data[:3] == "POS":
-
-                dataSplit = data.split(',')
-                x = dataSplit[1]
-                y = dataSplit[2]
-                z = dataSplit[3]
-                qualite = dataSplit[4]
-                return (x,y,z,qualite)
-        return (0,0,0,0)
+        data = self.ser.readline().decode('utf-8').strip()  # data
+        #Regarder si les 3 premières lettres sont POS, sinon on recommence
+        while data[:3] == "POS":
+            data = self.ser.readline().decode('utf-8').strip()  # data
+        dataSplit = data.split(',')
+        x = float(dataSplit[1])
+        y = float(dataSplit[2])
+        return (x,y)
+        
 
     def closeGPS(self):
         self.ser.close()
-
-        
-gps = GPS()
-while True:
-
-    (x,y,z,qualite) = gps.getPos()
-    if ((x,y,z,qualite) != (0,0,0,0)): #Ignore (0,0,0,0)
-        print(x,y,z,qualite)
 
     
 
