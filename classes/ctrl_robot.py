@@ -55,13 +55,11 @@ class CtrlRobot(EvApp):
                 self.robot.avancer(vitesse)
                      
 
-
             elif ev.type == MSG_RECULER:
 
                 print(f"Reculer")
                 self.robot.reculer(vitesse)
                 
-
 
             elif ev.type == MSG_PIVOTER_G:
                 print(f"pivot g robot :")

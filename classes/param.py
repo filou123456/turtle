@@ -69,7 +69,7 @@ CHEMIN =  "/home/pi/classes/model/kf2_modele.pt"
 CHECKTIME = 0.2
 
 #Paramètres GPS
-POS_PARCOURS = [(4,5),(3.2,8),(5.6,4),(2,11)]
+POS_PARCOURS = [(4.3, 4.4), (5.4, 4.1), (5.4, 6.3), (4.1, 6.1)]
 
 #Tranfer
 #source ~/pyenv/bin/activate
