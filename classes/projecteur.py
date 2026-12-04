@@ -28,6 +28,11 @@ class Projecteur:
                 
         cv2.imshow("Scan robot lidar", image)
         cv2.waitKey(1)
-    def return
+    def getCoordsPolaire(self,tabVecteur):
+        tabPoints = []
+        for point in tabVecteur:
+            x,y = self.calculerCordPolaire(point.angle, point.range)
+            tabPoints.append((x,y))
+        return tabPoints
         
         

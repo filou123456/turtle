@@ -17,6 +17,7 @@ from GPS import GPS
 from camera import Camera
 from lidar import Lidar
 import ydlidar
+from projecteur import Projecteur
 LIDAR_TYPE = ydlidar.TYPE_TRIANGLE
 
 class CtrlRobot(EvApp):
@@ -30,6 +31,7 @@ class CtrlRobot(EvApp):
     lidar = Lidar(PORT, BAUD, LIDAR_TYPE, SAMPLE_RATE, SCAN_FREQ, SINGLE_CHANNEL)
     lidar.turnOn()
     TMO = CHECKTIME
+    projecteur = Projecteur()
     
 
 
@@ -86,8 +88,8 @@ class CtrlRobot(EvApp):
                 self.robot.arreter()  
             if dt >= self.TMO:
                 self.dernier_echantillonnage = currentTime
-                image = self.camera.capturer()
-                self.hasObstacle = self.ia.presenceObstacle(image)
+                tabVecteur = self.lidar.lire_donnees()
+                
   
             
     def quitter(self):
