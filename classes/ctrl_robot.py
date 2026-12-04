@@ -27,11 +27,12 @@ class CtrlRobot(EvApp):
     camera = Camera(640,480)
     robot = Robot(moteurGauche, moteurDroite,VITESSEINITIAL) #Envoie la vitesse initital
     GPS = GPS()
-    posDepart = GPS.getPos()
+    pos = GPS.getPos()
     lidar = Lidar(PORT, BAUD, LIDAR_TYPE, SAMPLE_RATE, SCAN_FREQ, SINGLE_CHANNEL)
     lidar.turnOn()
     TMO = CHECKTIME
     projecteur = Projecteur()
+    etapeComplete = 0
     
 
 
@@ -89,7 +90,17 @@ class CtrlRobot(EvApp):
             if dt >= self.TMO:
                 self.dernier_echantillonnage = currentTime
                 tabVecteur = self.lidar.lire_donnees()
+                doitArreter = self.projecteur.projeter(tabVecteur)
+                if doitArreter:
+                    self.robot.arreter()
+                else:
+                    self.pos = GPS.getPos()
+                    nextPos = POS_PARCOURS[self.etapeComplete]
+                    
+                    
                 
+                    
+                    
   
             
     def quitter(self):

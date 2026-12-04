@@ -66,11 +66,11 @@ TAILLE_LOT = 32
 TAILLE_IMG = 128
 NB_CLASSES = 2
 CHEMIN =  "/home/pi/classes/model/kf2_modele.pt"
-CHECKTIME = 0.2
+CHECKTIME = 0.1
 
 #Paramètres GPS
 POS_PARCOURS = [(4,5),(3.2,8),(5.6,4),(2,11)]
 
 #Tranfer
 #source ~/pyenv/bin/activate
-#scp -r "C:\Users\maxim\Documents\GitHub\turtle\classes" pi@192.168.137.32:/home/pi/
+#scp -r "C:\Users\maxim\Documents\GitHub\turtle\classes" pi@192.168.137.147:/home/pi/
