@@ -18,6 +18,7 @@ from camera import Camera
 from lidar import Lidar
 import ydlidar
 from projecteur import Projecteur
+from imu import IMU
 LIDAR_TYPE = ydlidar.TYPE_TRIANGLE
 
 class CtrlRobot(EvApp):
@@ -33,7 +34,7 @@ class CtrlRobot(EvApp):
     TMO = CHECKTIME
     projecteur = Projecteur()
     etapeComplete = 0
-    
+    imu = IMU()
 
 
 
@@ -94,6 +95,16 @@ class CtrlRobot(EvApp):
                 else:
                     self.pos = GPS.getPos()
                     nextPos = POS_PARCOURS[self.etapeComplete]
+                    angleNextPos = math.atan2(nextPos[1] - self.pos[1], nextPos[0] - self.pos[0])#Trouver l'angle que le robot devrait être positionné pour aller au prochain point
+                    
+                    while (abs(self.imu.obtenir_cap_magnetique() - angleNextPos) > 5) : #donner un 5 degrés 
+                        self.robot.tourner_gauche()
+                       
+                    
+                    while (GPS.getPos() == nextPos):
+                        self.robot.avancer(VITESSEINITIAL)
+                    
+                    self.etapeComplete += 1
                     
                     
                 
