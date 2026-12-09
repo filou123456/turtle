@@ -37,8 +37,5 @@ class GPS :
     def closeGPS(self):
         self.ser.close()
 
-GPS = GPS()
-while True:
-    (x,y) = GPS.getPos()
-    print( (x,y)
-    )
+
+

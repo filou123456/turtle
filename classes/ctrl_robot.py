@@ -19,7 +19,7 @@ from lidar import Lidar
 import ydlidar
 from projecteur import Projecteur
 from imu import IMU
-LIDAR_TYPE = ydlidar.TYPE_TRIANGLE
+LIDAR_TYPE = ydlidar.TYPE_TOF
 
 class CtrlRobot(EvApp):
     moteurGauche = Moteur(6,5,13)
@@ -27,10 +27,10 @@ class CtrlRobot(EvApp):
     vitesse = VITESSEINITIAL
     camera = Camera(640,480)
     robot = Robot(moteurGauche, moteurDroite,VITESSEINITIAL) #Envoie la vitesse initital
-    GPS = GPS()
-    pos = GPS.getPos()
+    gps = GPS()
+    pos = gps.getPos()
     lidar = Lidar(PORT, BAUD, LIDAR_TYPE, SAMPLE_RATE, SCAN_FREQ, SINGLE_CHANNEL)
-    lidar.turnOn()
+    lidar.demarrer_scan()
     TMO = CHECKTIME
     projecteur = Projecteur()
     etapeComplete = 0
@@ -41,12 +41,12 @@ class CtrlRobot(EvApp):
     def __init__(self, port_no):
         super().__init__(port_no, tmo=CtrlRobot.TMO)
         
-        self.dernier_echantillonage = time.monotic()
+        self.dernier_echantillonage = time.monotonic()
 
     def dispatch_event(self, ev):
         # Ici on traite les messages reçus
             currentTime = time.monotonic() # current time on the counter
-            dt = currentTime - self.dernier_echantillonnage 
+            dt = currentTime - self.dernier_echantillonage 
             print(f"message recu: {ev}")
 
             if (ev.type != 0 and ev.type != MSG_INIT):
@@ -87,24 +87,34 @@ class CtrlRobot(EvApp):
             elif ev.type == MSG_INIT:
                 self.robot.arreter()  
             if dt >= self.TMO:
-                self.dernier_echantillonnage = currentTime
-                tabVecteur = self.lidar.lire_donnees()
-                doitArreter = self.projecteur.projeter(tabVecteur)
-                if doitArreter:
+    
+                if (self.doitArreter()):
                     self.robot.arreter()
                 else:
-                    self.pos = GPS.getPos()
+                    self.pos = self.gps.getPos()
                     nextPos = POS_PARCOURS[self.etapeComplete]
-                    angleNextPos = math.atan2(nextPos[1] - self.pos[1], nextPos[0] - self.pos[0])#Trouver l'angle que le robot devrait être positionné pour aller au prochain point
+                    angleNextPos = math.degrees(math.atan2(nextPos[1] - self.pos[1], nextPos[0] - self.pos[0]))#Trouver l'angle que le robot devrait être positionné pour aller au prochain point
                     
-                    while (abs(self.imu.obtenir_cap_magnetique() - angleNextPos) > 5) : #donner un 5 degrés 
+                    while (abs(self.imu.obtenir_cap_magnetique() - angleNextPos) > MARGE_ANGLE) : #donner un 5 degrés 
                         self.robot.tourner_gauche()
                        
                     
-                    while (GPS.getPos() == nextPos):
-                        self.robot.avancer(VITESSEINITIAL)
+                    while (abs(self.pos[0] - nextPos[0]) >= MARGE_POS  and abs(self.pos[1] - nextPos[1]) >= MARGE_POS):
+                        self.pos = self.gps.getPos()
+                        if (self.doitArreter()):
+                            self.robot.arreter()
+                        else:
+                            self.robot.avancer(VITESSEINITIAL)
+
                     
                     self.etapeComplete += 1
+                    if (self.etapeComplete == 4):
+                        self.quitter()
+    def doitArreter(self):
+    
+        tabVecteur = self.lidar.lire_donnees()
+        return self.projecteur.projeter(tabVecteur)
+            
                     
                     
                 

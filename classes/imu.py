@@ -8,13 +8,13 @@ import numpy as np
 
 from param import *
 
-from lisseur import Lisseur
+
 
 class IMU:
 
     def __init__(self):
         self.imu = ICM20948()
-        self.lisseur = Lisseur(20)
+    
         self.min_my = 0
         self.max_my = 0
         self.min_mz = 0
@@ -52,21 +52,21 @@ class IMU:
 
 
 
-    def obtenir_deplacement(self,est_actif,dt):
-        ax, ay, az, gx, gy, gz = self.imu.read_accelerometer_gyro_data()
-        if not est_actif:
-            self.ay_corr_precedent = self.lisseur.lisser(ay)
-            self.vy = 0
-            self.vy_precedent = 0
-            self.angle_rotation = 0
-            self.dist_y = 0
-        else:
-            ay_corr = ay - self.ay_corr_precedent
-            self.vy += dt * (ay_corr + self.ay_corr_precedent) / 2 * G
-            self.dist_y += dt * (self.vy + self.vy_precedent) / 2
-            self.angle_rotation += dt * (gx + self.gx_precedent) / 2
-            self.vy_precedent = self.vy
-            self.ay_corr_precedent = ay_corr
-        self.gx_precedent = gx
+    # def obtenir_deplacement(self,est_actif,dt):
+    #     ax, ay, az, gx, gy, gz = self.imu.read_accelerometer_gyro_data()
+    #     if not est_actif:
+    #         self.ay_corr_precedent = self.lisseur.lisser(ay)
+    #         self.vy = 0
+    #         self.vy_precedent = 0
+    #         self.angle_rotation = 0
+    #         self.dist_y = 0
+    #     else:
+    #         ay_corr = ay - self.ay_corr_precedent
+    #         self.vy += dt * (ay_corr + self.ay_corr_precedent) / 2 * G
+    #         self.dist_y += dt * (self.vy + self.vy_precedent) / 2
+    #         self.angle_rotation += dt * (gx + self.gx_precedent) / 2
+    #         self.vy_precedent = self.vy
+    #         self.ay_corr_precedent = ay_corr
+    #     self.gx_precedent = gx
 
-        return self.angle_rotation, self.dist_y
+    #     return self.angle_rotation, self.dist_y

@@ -54,10 +54,11 @@ INTERVALLE_IMU = 0.05 # 50ms
 
 #Paramètre Lidar
 PORT = "/dev/ttyUSB0"
-BAUD = 128000
-SAMPLE_RATE = 8
-SCAN_FREQ = 7.0
-SINGLE_CHANNEL = False
+BAUD = 115200
+SAMPLE_RATE = 4
+SCAN_FREQ = 6.0
+SINGLE_CHANNEL = True
+
 
 
 #Paramètre IA
@@ -70,6 +71,8 @@ CHECKTIME = 0.1
 
 #Paramètres GPS
 POS_PARCOURS = [(4.3, 4.4), (5.4, 4.1), (5.4, 6.3), (4.1, 6.1)]
+MARGE_POS = 0.15
+MARGE_ANGLE = 5
 
 #Tranfer
 #source ~/pyenv/bin/activate
