@@ -19,7 +19,7 @@ from lidar import Lidar
 import ydlidar
 from projecteur import Projecteur
 from imu import IMU
-LIDAR_TYPE = ydlidar.TYPE_TOF
+LIDAR_TYPE = ydlidar.TYPE_TRIANGLE
 
 class CtrlRobot(EvApp):
     moteurGauche = Moteur(6,5,13)
