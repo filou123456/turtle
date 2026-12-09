@@ -21,8 +21,9 @@ class Projecteur:
         for point in tabVecteur:
             x,y = self.calculerCordPolaire(point.angle,point.range) 
             xImage,yImage = self.mettreAEchelle(x,y)    
-            if not (point.range < 0.50 and point.range > 0.10 and abs(math.degrees(point.angle)) > 170):
+            if (point.range < 0.50 and point.range > 0.10 and abs(math.degrees(point.angle)) > 170):
                 return True
+            return False
                 
         #v2.imshow("Scan robot lidar", image)
         #cv2.waitKey(1)
