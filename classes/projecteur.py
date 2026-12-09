@@ -17,14 +17,12 @@ class Projecteur:
         return (int(xImage),int(yImage))
                      
     def projeter(self,tabVecteur):
-        if len(tabVecteur) == 0:
-            return True
-
+        #image = np.zeros((TAILLE_HAUTEUR, TAILLE_LARGEUR, 3),np.uint8)
         for point in tabVecteur:
+            x,y = self.calculerCordPolaire(point.angle,point.range) 
+            xImage,yImage = self.mettreAEchelle(x,y)    
             if (point.range < 0.50 and point.range > 0.10 and abs(math.degrees(point.angle)) > 170):
                 return True
-
-        return False
                 
         #v2.imshow("Scan robot lidar", image)
         #cv2.waitKey(1)
