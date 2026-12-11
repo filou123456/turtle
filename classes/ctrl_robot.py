@@ -90,21 +90,28 @@ class CtrlRobot(EvApp):
     
                 if (self.doitArreter()):
                     self.robot.arreter()
+                    print("arret")
                 else:
                     self.pos = self.gps.getPos()
                     nextPos = POS_PARCOURS[self.etapeComplete]
                     angleNextPos = math.degrees(math.atan2(nextPos[1] - self.pos[1], nextPos[0] - self.pos[0])) % 360#Trouver l'angle que le robot devrait être positionné pour aller au prochain point
-                    
+                    print(f"Pos {self.pos}")
+                    print(f"next Pos {nextPos}")
+                    print(f"angleNextPos {angleNextPos}")
                     while abs((self.imu.obtenir_cap_magnetique() - angleNextPos + 180) % 360 - 180) > MARGE_ANGLE:
-                        self.robot.tourner_gauche()
+                        self.robot.tourner_gauche(0.70)
+                        print(f"angle du cap : {abs(self.imu.obtenir_cap_magnetique())}")
+                        print(f"différence : {abs((self.imu.obtenir_cap_magnetique() - angleNextPos + 180) % 360 - 180)}")
                        
                     
                     while (abs(self.pos[0] - nextPos[0]) >= MARGE_POS or abs(self.pos[1] - nextPos[1]) >= MARGE_POS):
                         self.pos = self.gps.getPos()
+                        print(f"Avancer : {self.pos}")
                         if (self.doitArreter()):
                             self.robot.arreter()
                         else:
                             self.robot.avancer(VITESSEINITIAL)
+                            print("avancer")
 
                     
                     self.etapeComplete += 1
